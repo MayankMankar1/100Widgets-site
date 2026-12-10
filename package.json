@@ -1,0 +1,29 @@
+{
+  "name": "100widgets-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/sync-from-app.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/sync-from-app.mjs",
+    "build": "next build",
+    "lint": "tsc --noEmit",
+    "preview": "py -3 -m http.server 3001 --bind 127.0.0.1 -d out"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

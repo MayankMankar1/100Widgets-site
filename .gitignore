@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+# Machine-specific npm settings (cache on E: on the dev laptop)
+.npmrc
