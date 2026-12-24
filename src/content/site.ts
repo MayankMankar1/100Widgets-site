@@ -9,6 +9,18 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   /** Empty until the Play listing is live: the button then shows "Soon" and isn't a link. */
   playUrl: "",
+  /**
+   * The public contact address, shown on the support and legal pages and used in the Play listing.
+   * REQUIRED before launch: Google Play wants a working privacy contact. While empty, those pages
+   * say the address is still to come.
+   */
+  contactEmail: "mayankmankar9876@gmail.com",
+  /** The developer name, exactly as on Google Play. Optional: the policy already names the app. */
+  developer: "",
+  /** Country or state whose law covers the terms. Empty leaves that sentence out. */
+  governingLaw: "",
+  /** Change this whenever the wording of the privacy policy or terms changes. */
+  legalUpdated: "December 25, 2026",
   description:
     "Widgets and wallpapers for Android that belong together. Free, no ads, no account.",
   hero: {
@@ -32,9 +44,32 @@ export const site = {
     font: "Font",
   },
   nav: [
-    { label: "Widgets", href: "#widgets" },
-    { label: "Customize", href: "#customize" },
-    { label: "Wallpapers", href: "#wallpapers" },
-    { label: "Features", href: "#features" },
+    { label: "Widgets", href: "/#widgets" },
+    { label: "Customize", href: "/#customize" },
+    { label: "Support", href: "/support/" },
+  ],
+  footer: [
+    {
+      title: "Explore",
+      links: [
+        { label: "Widgets", href: "/#widgets" },
+        { label: "Customize", href: "/#customize" },
+      ],
+    },
+    {
+      title: "Help",
+      links: [
+        { label: "Contact and support", href: "/support/" },
+        { label: "Delete your data", href: "/delete-data/" },
+        { label: "Account deletion", href: "/delete-account/" },
+      ],
+    },
+    {
+      title: "Legal",
+      links: [
+        { label: "Privacy Policy", href: "/privacy/" },
+        { label: "Terms of Service", href: "/terms/" },
+      ],
+    },
   ],
 } as const;

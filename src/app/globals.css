@@ -233,3 +233,63 @@
     animation-play-state: paused !important;
   }
 }
+
+/* Reading pages (components/Doc.tsx): plain text elements, styled once here. */
+.doc-body {
+  color: var(--color-fg-2);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.doc-body h2 {
+  color: var(--color-fg);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.doc-body h3 {
+  margin-top: 28px;
+  color: var(--color-fg);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.doc-body p,
+.doc-body ul,
+.doc-body ol {
+  margin-top: 14px;
+}
+.doc-body h3 + p {
+  margin-top: 6px;
+}
+.doc-body ul,
+.doc-body ol {
+  padding-left: 1.35em;
+}
+.doc-body ul {
+  list-style: disc;
+}
+.doc-body ol {
+  list-style: decimal;
+}
+.doc-body li {
+  margin-top: 6px;
+}
+.doc-body li::marker {
+  color: var(--color-fg-3);
+}
+.doc-body strong {
+  color: var(--color-fg);
+  font-weight: 600;
+}
+.doc-body a {
+  color: var(--color-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+.doc-body a:hover {
+  color: var(--color-accent);
+}

@@ -1,4 +1,5 @@
 import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { WidgetGallery } from "@/components/WidgetGallery";
 import { Customize } from "@/components/Customize";
@@ -33,6 +34,7 @@ export default function Home() {
         <WidgetGallery widgets={widgets} categories={categories()} />
         <Customize demo={demo} />
       </main>
+      <Footer />
     </>
   );
 }

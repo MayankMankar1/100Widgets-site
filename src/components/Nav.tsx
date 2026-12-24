@@ -25,7 +25,7 @@ export function Nav() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-6 sm:px-10 lg:px-[5.5%]">
-        <a href="#top" aria-label={`${site.name}, back to top`} className="text-[22px]">
+        <a href="/#top" aria-label={`${site.name}, home`} className="text-[22px]">
           <Wordmark />
         </a>
         <ul className="hidden items-center gap-9 text-[14px] font-medium text-fg-2 md:flex">
