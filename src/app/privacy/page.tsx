@@ -42,7 +42,7 @@ export default function PrivacyPage() {
                   { name: "Saved items", text: "The widgets and wallpapers you save to your collection." },
                   {
                     name: "Widget entries",
-                    text: "What you tap into a widget: glasses of water, cups of coffee, a mood check-in, a daily pill marked as taken, streaks, plant watering, focus rounds and similar.",
+                    text: "What you tap into a widget: glasses of water, cups of coffee, a mood check-in, streaks, plant watering, focus rounds and similar.",
                   },
                   { name: "Steps", text: "Today’s step count, only if you add the Steps widget and allow it." },
                 ]}

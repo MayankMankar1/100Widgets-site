@@ -54,11 +54,11 @@ export default function TermsPage() {
           title: "Not medical advice",
           body: (
             <p>
-              Widgets such as Steps, Hydration, Caffeine, Mood, Breathe and Pill reminder are simple personal trackers.{" "}
+              Widgets such as Steps, Hydration, Caffeine, Mood and Breathe are simple personal trackers.{" "}
               <strong>
                 {site.name} is not a medical device and does not diagnose, treat, cure or prevent any medical condition.
               </strong>{" "}
-              Counts and times can be late or wrong. Don’t rely on a widget to take medicine or make a health decision,
+              Counts and times can be late or wrong. Don’t rely on a widget to make a health decision,
               and ask a healthcare professional for medical advice.
             </p>
           ),

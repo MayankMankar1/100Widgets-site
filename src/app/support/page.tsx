@@ -81,10 +81,10 @@ export default function SupportPage() {
                 Reading the song title needs access to all your notifications, and we don’t want to ask for that. The
                 widgets play and pause whatever is already playing.
               </p>
-              <h3>Can I rely on the pill reminder?</h3>
+              <h3>Can I rely on the health widgets?</h3>
               <p>
-                No. It’s a simple daily check mark and doesn’t send alerts. 100Widgets is not a medical device and does not
-                diagnose, treat, cure or prevent any medical condition. Ask a healthcare professional about your medicine.
+                No. They’re simple personal trackers and don’t send alerts. 100Widgets is not a medical device and does not
+                diagnose, treat, cure or prevent any medical condition. Ask a healthcare professional for medical advice.
               </p>
             </>
           ),
