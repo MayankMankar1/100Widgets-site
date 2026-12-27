@@ -18,11 +18,11 @@ const SIZES = [
 
 const BACKGROUNDS = [
   { id: "dots", label: "Dots" },
-  { id: "scape_moonlit_dunes", label: "Moonlit dunes" },
-  { id: "glass_02", label: "Blue glass" },
   { id: "glass_04", label: "Green glass" },
+  { id: "glass_02", label: "Blue glass" },
   { id: "clay_night_03", label: "Clay at night" },
-  { id: "scape_cherry_lake", label: "Cherry lake" },
+  { id: "clay_04", label: "Pink clay" },
+  { id: "glass_05", label: "Violet glass" },
   { id: "clay_02", label: "Clay" },
 ] as const;
 
@@ -55,7 +55,7 @@ type Demo = { phoneMarkup: string; stageMarkup: string; width: number; height: n
 export function Customize({ demo }: { demo: Demo }) {
   const root = useRef<HTMLElement>(null);
   const [size, setSize] = useState<SizeId>("2x2");
-  const [bg, setBg] = useState<BgId>("scape_moonlit_dunes");
+  const [bg, setBg] = useState<BgId>("glass_04");
   const [color, setColor] = useState<ColorId>("mint");
   const [font, setFont] = useState<FontId>("grotesk");
   const copy = site.customize;

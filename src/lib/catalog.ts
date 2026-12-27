@@ -3,14 +3,15 @@ import path from "node:path";
 import { onBlack } from "./onBlack";
 
 /**
- * Reads the real catalogue at build time: the 50 motion widgets (their HTML/CSS spec runs natively
- * on the web, so the site shows them live) and the app's wallpapers. Both are copies kept in step
+ * Reads the real catalogue at build time: the motion widgets the app ships (their HTML/CSS spec runs
+ * natively on the web, so the site shows them live) and its wallpapers. `data/app.json` says which
+ * ones those are; designs that aren't in the app yet stay off the site. All of it is kept in step
  * with the Android repo by `scripts/sync-from-app.mjs`. Server-only; nothing here ships to the
  * browser.
  */
 
 const MOTION = path.join(process.cwd(), "data", "motion-widgets");
-const WALLPAPERS = path.join(process.cwd(), "public", "wallpapers");
+const APP = path.join(process.cwd(), "data", "app.json");
 
 export type WidgetSize = "small" | "wide";
 
@@ -43,11 +44,23 @@ type ManifestEntry = {
   files: { markup: string; css: string };
 };
 
+/** What the app ships: widget numbers ("42") and wallpaper ids ("glass_04"). */
+type AppCatalog = { widgets: string[]; wallpapers: string[] };
+
+function shipped(): AppCatalog {
+  return JSON.parse(fs.readFileSync(APP, "utf8"));
+}
+
 let manifest: ManifestEntry[] | null = null;
 
 function entries(): ManifestEntry[] {
-  manifest ??= JSON.parse(fs.readFileSync(path.join(MOTION, "widgets.json"), "utf8"));
-  return manifest!;
+  if (!manifest) {
+    const { widgets } = shipped();
+    const designs: ManifestEntry[] = JSON.parse(fs.readFileSync(path.join(MOTION, "widgets.json"), "utf8"));
+    manifest = designs.filter((e) => widgets.includes(e.id.split("-")[0]));
+    if (manifest.length !== widgets.length) throw new Error(`The app ships ${widgets.length} widgets but ${manifest.length} have a design here`);
+  }
+  return manifest;
 }
 
 export function widgetCount(): number {
@@ -55,7 +68,7 @@ export function widgetCount(): number {
 }
 
 export function wallpaperCount(): number {
-  return fs.readdirSync(WALLPAPERS).filter((f) => f.endsWith(".webp")).length;
+  return shipped().wallpapers.length;
 }
 
 /** Categories in the manifest's order. */

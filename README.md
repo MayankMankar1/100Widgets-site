@@ -17,7 +17,8 @@ npm run preview    # serves out/ on http://127.0.0.1:3001 (Python's built-in ser
 ```
 
 `dev` and `build` first run `scripts/sync-from-app.mjs`, which refreshes the site's copies of the
-app's content when the Android repo is next door (`../design/motion-widgets`, `../app/.../drawable-nodpi`).
+app's content when the Android repo is next door (`../app-v2`'s widget and wallpaper lists,
+`../design/motion-widgets`, `../app/.../drawable-nodpi`).
 Anywhere else (a fresh clone, Cloudflare) it keeps the committed copies.
 
 Dev laptop notes: C: is nearly full, so keep npm's cache and `TEMP`/`TMP` on E: (a local,
@@ -34,13 +35,14 @@ Build command `npm run build`, output directory `out`, Node 20 or newer. No serv
 | Path | What |
 |---|---|
 | `src/content/site.ts` | All copy and links (Play URL, nav, section text). `playUrl` empty = the Play button shows "Soon" and isn't a link |
-| `src/lib/catalog.ts` | Reads the catalogue at build time: `data/motion-widgets/` (in the V2 home's order: one wide, four small, categories in turn) and counts `public/wallpapers/`. The site's numbers come from here, so it never claims more than the app has |
+| `src/lib/catalog.ts` | Reads the catalogue at build time: `data/motion-widgets/` (in the V2 home's order: one wide, four small, categories in turn), keeping only what `data/app.json` lists. The site's numbers come from here, so it never claims more than the app has |
 | `src/lib/onBlack.ts` | Puts each widget on black with the app's rule (`tools/v2/make_black_svgs.py` in the Android repo), applied to the live HTML and CSS |
 | `src/app/globals.css` | Design tokens (`@theme`), widget font faces, entrance states, hero mask, widget grid, font demo |
 | `src/components/` | `Nav`, `Hero`, `WidgetGallery` (categories, search, Flip moves, "Show all"), `WidgetCard`, `LiveWidget` (scales a widget's HTML to its box, pauses off screen), `Customize` (phone mockup, stage, controls), `ui.tsx` (Wordmark, Button, PlayButton, Eyebrow) |
 | `src/lib/gsap.ts` | Registers GSAP, Flip and ScrollTrigger once; `MOTION_OK` gates every animation |
-| `data/motion-widgets/` | Copy of the 50 motion widgets' `widgets.json`, `markup.html` and `style.css` |
-| `public/wallpapers/` | Copy of the app's 25 wallpaper thumbnails (540×1200) |
+| `data/app.json` | What the V2 app ships today: widget numbers and wallpaper ids (30 and 19 on 2026-12-28). Written by the sync script; commit it when it changes |
+| `data/motion-widgets/` | Copy of all 50 motion designs' `widgets.json`, `markup.html` and `style.css`; the ones not in `app.json` aren't shown |
+| `public/wallpapers/` | Copy of the app's wallpaper thumbnails (540×1200) |
 | `public/hero/` | The hero artwork (owner's, AI-generated) at 2000 and 1280 wide, plus a crop around the phone for small screens |
 
 ## Rules this site keeps

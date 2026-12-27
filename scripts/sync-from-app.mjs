@@ -1,7 +1,9 @@
 // Refreshes the site's copy of the app's content before `dev` and `build`:
+//   - the list of what the V2 app really ships (../app-v2's MotionDesigns.kt and Wallpapers.kt)
+//     → data/app.json. The site shows and counts only these.
 //   - the 50 motion widgets (widgets.json + each widget's markup.html and style.css)
 //     from ../design/motion-widgets → data/motion-widgets
-//   - the wallpaper thumbnails (540×1200 `wpt_*.webp`) from ../app/src/main/res/drawable-nodpi
+//   - those wallpapers' thumbnails (540×1200 `wpt_*.webp`) from ../app/src/main/res/drawable-nodpi
 //     → public/wallpapers
 // The copies are committed, so the site also builds on its own (its own repo, Cloudflare Pages).
 // When the Android repo isn't next to it, this keeps the committed copies and says so.
@@ -18,6 +20,26 @@ function copyIfNewer(from, to) {
   fs.copyFileSync(from, to);
   return 1;
 }
+
+// What the app ships: widget numbers and wallpaper ids → data/app.json
+const appOut = path.join(site, "data", "app.json");
+const kotlin = path.join(repo, "app-v2", "src", "main", "kotlin", "com", "hundredwidgets", "v2");
+const designs = path.join(kotlin, "widget", "MotionDesigns.kt");
+const walls = path.join(kotlin, "data", "Wallpapers.kt");
+if (fs.existsSync(designs) && fs.existsSync(walls)) {
+  const all = (file, re) => [...new Set([...fs.readFileSync(file, "utf8").matchAll(re)].map((m) => m[1]))].sort();
+  const app = {
+    widgets: all(designs, /MotionDesign\("motion\.\w+", "(\d+)"/g),
+    wallpapers: all(walls, /R\.drawable\.wpt_(\w+)/g),
+  };
+  if (!app.widgets.length || !app.wallpapers.length) throw new Error("sync: found no widgets or wallpapers in app-v2; has its code moved?");
+  const json = JSON.stringify(app, null, 2) + "\n";
+  if (!fs.existsSync(appOut) || fs.readFileSync(appOut, "utf8").replace(/\r\n/g, "\n") !== json) fs.writeFileSync(appOut, json);
+} else {
+  console.log("sync: app-v2 not found next to the site; using data/app.json as committed");
+}
+const app = JSON.parse(fs.readFileSync(appOut, "utf8"));
+console.log(`sync: the app ships ${app.widgets.length} widgets and ${app.wallpapers.length} wallpapers`);
 
 // Motion widgets
 const motionSrc = path.join(repo, "design", "motion-widgets");
@@ -43,7 +65,7 @@ if (fs.existsSync(wpSrc)) {
   let copied = 0;
   for (const file of fs.readdirSync(wpSrc)) {
     const m = /^wpt_(.+)\.webp$/.exec(file);
-    if (!m) continue;
+    if (!m || !app.wallpapers.includes(m[1])) continue;
     total++;
     copied += copyIfNewer(path.join(wpSrc, file), path.join(wpOut, `${m[1]}.webp`));
   }
